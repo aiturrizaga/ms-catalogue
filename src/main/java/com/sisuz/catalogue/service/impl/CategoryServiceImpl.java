@@ -87,6 +87,7 @@ public class CategoryServiceImpl implements CategoryService {
     public void delete(UUID companyId, UUID categoryId) {
         Category entity = categoryRepository.findByIdAndCompanyId(categoryId, companyId)
                 .orElseThrow(() -> NotFoundException.of("Category", categoryId));
-        categoryRepository.delete(entity);
+        entity.setActive(false);
+        categoryRepository.save(entity);
     }
 }
