@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/categories")
@@ -43,7 +44,7 @@ public class CategoryController {
     @GetMapping
     public ResponseEntity<ApiResponse<Page<CategoryResponse>>> list(
             @RequestHeader(COMPANY_HEADER) UUID companyId,
-            @RequestParam(name = "isActive", required = false, defaultValue = "false") Boolean isActive,
+            @RequestParam(name = "isActive", required = false) Boolean isActive,
             Pageable pageable
     ) {
         Page<CategoryResponse> data = categoryService.list(companyId, isActive, pageable);

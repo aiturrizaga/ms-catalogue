@@ -71,6 +71,7 @@ public class Category extends AuditingEntity {
     @Column(name = "slug", length = 255)
     private String slug;
 
+    @Builder.Default
     @NotNull
     @Column(name = "is_active", nullable = false)
     private boolean active = true;
