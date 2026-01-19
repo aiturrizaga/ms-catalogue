@@ -95,9 +95,10 @@ public class Product {
     @Column(name = "metadata", columnDefinition = "jsonb")
     private JsonNode metadata;
 
+    @Builder.Default
     @NotNull
     @Column(name = "is_active", nullable = false)
-    private Boolean isActive = Boolean.TRUE;
+    private boolean active = true;
 
     @OneToMany(
             mappedBy = "product",

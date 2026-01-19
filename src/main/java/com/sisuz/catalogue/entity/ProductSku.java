@@ -88,8 +88,9 @@ public class ProductSku extends AuditingEntity {
     @Column(name = "base_qty", precision = 14, scale = 4)
     private BigDecimal baseQty;
 
+    @Builder.Default
     @NotNull
     @Column(name = "is_active", nullable = false)
-    private Boolean isActive = Boolean.TRUE;
+    private boolean active = true;
 
 }
